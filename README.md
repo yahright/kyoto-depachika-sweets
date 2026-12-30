@@ -2,7 +2,7 @@
 
 大丸京都店・京都高島屋・ジェイアール京都伊勢丹に売り場があるお店の、栗またはエビのお菓子一覧（70店・151品）。
 
-公開ページ: https://yahright.github.io/kyoto-depachika-sweets/ （GitHub Pages、`publish-pages` ブランチ）
+公開ページ: https://yahright.github.io/kyoto-depachika-sweets/ （GitHub Pages、`main` ブランチ）
 
 - `index.html`: 完成品。ブラウザで開くだけで見られる（写真の表示にはネット接続が必要）
 - `build.py`: 商品データと生成スクリプト（Python 標準ライブラリのみ）
