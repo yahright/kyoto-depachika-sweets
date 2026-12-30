@@ -278,6 +278,7 @@ for x in SH:
         if '入替' in w or 'ウイークリー' in w or w in('京菓匠','季節生菓子','京銘菓','あめんぼ堂','聖護院八ッ橋','加賀麩 不室屋','総本家 河道屋','名作絵本のクッキー缶セレクション') or w in LO or any(same(k,w) for k in G) or nm_(w) in nm_(_all):continue
         LO.append(w)
 CSS='''
+.tabs{display:flex;gap:8px;margin:0 0 18px}.tabs a{padding:9px 18px;border-radius:99px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:700}.tabs a[aria-current]{background:var(--ink);color:#fff;border-color:var(--ink)}.ar{background:#2f4a5c;color:#fff}
 :root{--ink:#22242a;--sub:#5d626d;--line:#dcdfe5;--soft:#f3f4f7;--link:#1d4f91;--d:#0b6b4f;--t:#7b3fa0;--i:#1f5fbf}
 *{box-sizing:border-box}html{scroll-padding-top:130px}body{margin:0;background:#fff;color:var(--ink);font:15px/1.65 "Hiragino Sans","Noto Sans JP",sans-serif}
 main{max-width:1320px;margin:auto;padding:28px 24px 64px}h1{font-size:28px;line-height:1.35;margin:0 0 8px}h2{font-size:22px;margin:0 0 8px}p{margin:0 0 8px}a{color:var(--link)}.lead{color:var(--sub);max-width:72ch}
@@ -301,7 +302,8 @@ JS='''const f={k:'',s:''},H=document.getElementById('h');function go(){let n=0,m
 document.querySelectorAll('.bar button').forEach(b=>b.onclick=()=>{const g=b.parentElement;f[g.dataset.f]=b.dataset.v;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));go()});H.onchange=go;const N=document.querySelector('nav details');if(innerWidth<=820)N.open=false;
 document.querySelectorAll('.hit').forEach(a=>a.onclick=()=>{H.checked=false;document.querySelectorAll('.bar button[data-v=""]').forEach(b=>b.click())});go()'''
 bt=lambda v,l,c='',p='false':f'<button class="{c}" aria-pressed="{p}" data-v="{v}">{l}</button>'
-doc=f'''<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>京都デパ地下 栗・エビのお菓子</title><meta name="robots" content="noindex,nofollow"><meta name="description" content="大丸・高島屋・伊勢丹のお店ごとに、写真・値段・賞味期限をまとめました。"><meta property="og:title" content="京都デパ地下 栗またはエビのお菓子"><meta property="og:description" content="大丸・高島屋・伊勢丹のお店ごとに、写真・値段・賞味期限をまとめました。"><meta property="og:type" content="website"><style>{CSS}</style></head><body><main><h1>京都デパ地下 栗またはエビのお菓子</h1><p class="lead">大丸京都店、京都高島屋、ジェイアール京都伊勢丹に売り場があるお店の商品です。値段は税込で、2026年12月30日に主に各店の公式サイトで確認しました。店名の横の色つきチップは、そのお店の売り場がある百貨店です。商品ごとの店頭在庫は確認していません。</p>
+tabs=lambda i:'<div class="tabs">'+''.join(f'<a href="{h}"{" aria-current=page" if i==j else ""}>{l}</a>' for j,(h,l) in enumerate([('index.html','デパ地下'),('machi.html','街のお店')]))+'</div>'
+doc=f'''<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>京都デパ地下 栗・エビのお菓子</title><meta name="robots" content="noindex,nofollow"><meta name="description" content="大丸・高島屋・伊勢丹のお店ごとに、写真・値段・賞味期限をまとめました。"><meta property="og:title" content="京都デパ地下 栗またはエビのお菓子"><meta property="og:description" content="大丸・高島屋・伊勢丹のお店ごとに、写真・値段・賞味期限をまとめました。"><meta property="og:type" content="website"><style>{CSS}</style></head><body><main>{tabs(0)}<h1>京都デパ地下 栗またはエビのお菓子</h1><p class="lead">大丸京都店、京都高島屋、ジェイアール京都伊勢丹に売り場があるお店の商品です。値段は税込で、2026年12月30日に主に各店の公式サイトで確認しました。店名の横の色つきチップは、そのお店の売り場がある百貨店です。商品ごとの店頭在庫は確認していません。</p>
 <div class="bar"><div data-f="s">{bt('','3店すべて','','true')}{bt(D,D,'bd')}{bt(T,T,'bt')}{bt(I,I,'bi')}</div><div data-f="k">{bt('','栗とエビ','','true')}{bt(K,K,'bk')}{bt(E,E,'be')}</div><label><input type="checkbox" id="h">販売期間外を隠す</label><span id="n" aria-live="polite"></span></div>
 <div class="lay"><nav aria-label="お店へ移動"><details open><summary>お店を選ぶ</summary>{nav}</details></nav><div>{body}
 <section class="rest"><h2>上の一覧に載せていないお店</h2><h3>公式で栗・エビのお菓子が見つからなかった</h3><p>{NF}</p><h3>公式サイトを十分に確認できなかった</h3><p>{BL}</p><p>次のお店は、公式サイトを開けなかったか、一部のページしか確認できていません。{'、'.join(LO)}</p><h3>商品はあるが、値段や今の販売を確認できなかった</h3><p>{EX}</p></section>
@@ -310,3 +312,8 @@ open(sys.argv[1],'w').write(doc)
 print(LO);print(len(S),'栗',sum(s['k']==K for s in S),'エビ',sum(s['k']==E for s in S),'店',len(G),'終了',sum(s['t']=='end' for s in S),{x:sum(x in v[0]['st'] for v in G.values()) for x in SH})
 print({c:[k for k,_ in L] for c,L in C.items()})
 print('値段なし',sum(s['price'] in(U,UN) for s in S),'期限なし',sum(s['exp'] in(U,UN) for s in S))
+
+# 街のお店（デパ地下以外）のページ。データは machi.py
+import os
+MP=os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])),'machi.html')
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'machi.py')).read())
