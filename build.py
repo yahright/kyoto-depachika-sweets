@@ -302,7 +302,7 @@ JS='''const f={k:'',s:''},H=document.getElementById('h');function go(){let n=0,m
 document.querySelectorAll('.bar button').forEach(b=>b.onclick=()=>{const g=b.parentElement;f[g.dataset.f]=b.dataset.v;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));go()});H.onchange=go;const N=document.querySelector('nav details');if(innerWidth<=820)N.open=false;
 document.querySelectorAll('.hit').forEach(a=>a.onclick=()=>{H.checked=false;document.querySelectorAll('.bar button[data-v=""]').forEach(b=>b.click())});go()'''
 bt=lambda v,l,c='',p='false':f'<button class="{c}" aria-pressed="{p}" data-v="{v}">{l}</button>'
-tabs=lambda i:'<div class="tabs">'+''.join(f'<a href="{h}"{" aria-current=page" if i==j else ""}>{l}</a>' for j,(h,l) in enumerate([('index.html','デパ地下'),('machi.html','街のお店')]))+'</div>'
+tabs=lambda i:'<div class="tabs">'+''.join(f'<a href="{h}"{" aria-current=page" if i==j else ""}>{l}</a>' for j,(h,l) in enumerate([('index.html','デパ地下の栗・エビ'),('all.html','デパ地下の全商品'),('machi.html','街のお店の栗・エビ')]))+'</div>'
 doc=f'''<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>京都デパ地下 栗・エビのお菓子</title><meta name="robots" content="noindex,nofollow"><meta name="description" content="大丸・高島屋・伊勢丹のお店ごとに、写真・値段・賞味期限をまとめました。"><meta property="og:title" content="京都デパ地下 栗またはエビのお菓子"><meta property="og:description" content="大丸・高島屋・伊勢丹のお店ごとに、写真・値段・賞味期限をまとめました。"><meta property="og:type" content="website"><style>{CSS}</style></head><body><main>{tabs(0)}<h1>京都デパ地下 栗またはエビのお菓子</h1><p class="lead">大丸京都店、京都高島屋、ジェイアール京都伊勢丹に売り場があるお店の商品です。値段は税込で、2026年12月30日に主に各店の公式サイトで確認しました。店名の横の色つきチップは、そのお店の売り場がある百貨店です。商品ごとの店頭在庫は確認していません。</p>
 <div class="bar"><div data-f="s">{bt('','3店すべて','','true')}{bt(D,D,'bd')}{bt(T,T,'bt')}{bt(I,I,'bi')}</div><div data-f="k">{bt('','栗とエビ','','true')}{bt(K,K,'bk')}{bt(E,E,'be')}</div><label><input type="checkbox" id="h">販売期間外を隠す</label><span id="n" aria-live="polite"></span></div>
 <div class="lay"><nav aria-label="お店へ移動"><details open><summary>お店を選ぶ</summary>{nav}</details></nav><div>{body}
@@ -317,3 +317,6 @@ print('値段なし',sum(s['price'] in(U,UN) for s in S),'期限なし',sum(s['e
 import os
 MP=os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])),'machi.html')
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'machi.py')).read())
+
+# デパ地下の全商品のページ。データは all-data.js、ページの形は allpage.py
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'allpage.py')).read())
