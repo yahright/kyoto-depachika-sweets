@@ -89,7 +89,7 @@ n(K,'文の助茶屋',[I],'おうち甘味 栗ぜんざい','648円','180日',g(
 n(E,'京月待庵',[D],'ふんわりえびせん 50g','450円','製造から60日','https://makeshop-multi-images.akamaized.net/tsukimachian/itemimages/000000000025_PCtsONj.jpg','https://kyo-tsukimachian.shop/view/item/000000000025')
 n(K,'菓子ワビヤ',[T],'料理長の帽子 丹波栗','1個 454円／5個箱 2,484円',U,'https://www.wabiya.com/app/uploads/2026/10/261009_news01.jpg','https://www.wabiya.com/news/post-741/','秋限定。今の販売は店に確認')
 g=base('http://www.kyogashi.info/')
-n(K,'二條若狭屋',[I],'ふく栗・やき栗 詰合せ 4個入','1,684円','常温で10日',g('img/fukuyaki1.jpg'),g('itemlist.html'),'通年。単品はやき栗410円、ふく栗432円')
+n(K,'二條若狭屋',[I],'ふく栗・やき栗 詰合せ 4個入','1,684円','常温で10日','https://baseec-img-mng.akamaized.net/images/item/origin/2974bc86d9a774ddd020b452feaa2657.jpg','https://wakasaya.theshop.jp/categories/2343670','通年。単品はやき栗410円、ふく栗432円')
 g=base('https://www.toraya-group.co.jp/products/');h=base(SHOPIFY+'0641/4503/1410/files/')
 for nm,p,x,im,s_,no in [('小形羊羹 新栗','389円','製造から6か月','7926193520882_og.jpg','yokan-petite-shinguri','10/1〜11月中旬'),('栗ごよみ','346円','製造から50日','7926245261554_og.jpg','nerigashi-kurigoyomi','9/23〜11月中旬'),('栗蒸羊羹（中形）','2,700円','製造から24日','7926243393778_og.jpg','seasonal_yokan-kurimushiyokan_medium','9/23〜11月中旬'),('栗蒸羊羹（竹皮包）','5,400円','製造から24日','7926243459314_og.jpg','seasonal_yokan-kurimushiyokan','9/23〜11月中旬')]:
     n(K,'とらや',[D,T,I],nm,p,x,h(im),g(s_),'販売は'+no,'end')
